@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Chthón-Net — No hay otro micelio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="setup-modal" class="landing-screen">
+    <div class="landing-content">
+      
+      <div class="bio-badge">SYS.BIO // GEOIDE EN DESARROLLO</div>
+      <h1 class="landing-title">CHTHÓN-NET</h1>
+      <p class="subtitle">No hay otro micelio: cicatrizar la Tierra es tarea de todes</p>
+      
+      <!-- NUEVO: Selector de Avatar y Nombre en vivo -->
+     <div class="avatar-section">
+        <div class="avatar-carousel">
+          <button id="prev-avatar" class="arrow-btn">&#10094;</button>
+          <div class="avatar-display" id="current-avatar">🪱</div>
+          <button id="next-avatar" class="arrow-btn">&#10095;</button>
+        </div>
+        <div class="avatar-name" id="live-name">Identificate, salva al mundo</div>
+      </div>
+      
+      <div class="inputs-container">
+        <div class="input-line">
+          <label>Identificador de Raíz / Célula</label>
+          <input type="text" id="username" placeholder="Ej. Unión" value="" autocomplete="off">
+        </div>
+
+        <div class="input-line">
+          <label>Código de Coordenada</label>
+          <input type="text" id="room-id" value="chthon-geo-1" readonly autocomplete="off">
+        </div>
+      </div>
+
+      <button id="btn-enter" class="btn-clean">INICIAR GÉNESIS</button>
+      
+    </div>
+  </div>
+
+  <div id="canvas-container">
+    <div id="canvas-frame">
+      <div class="scanline-overlay"></div>
+      <div id="three-canvas"></div>
+      <div id="hint">MANTENÉ PRESIONADO PARA QUE CREZCA UNA RAÍZ · ARRASTRÁ PARA GUIARLA<br><span>Uní tus raíces con otras para atravesar la corteza</span></div>
+      <div id="camera-hud">
+        <div id="mini-canvas" title="Arrastra para orbitar | Scroll para Zoom"></div> 
+      </div>
+    </div>
+  </div>
+
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <span class="status-dot"></span>
+      <span id="room-display">COORD: ESPERANDO...</span>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Pigmento de Especie</h3>
+      <div class="color-picker-container">
+        <span id="color-hex">Asignando...</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Estado del Micelio</h3>
+      <div id="fase-nombre">SUBSUELO</div>
+      <div class="fase-barra-cont"><div id="fase-barra"></div></div>
+      <div id="fase-detalle">0% · 0 nudos · 0 cicatrices</div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>Células Conectadas (<span id="player-count">1</span>)</h3>
+      <ul id="player-list">
+        <!-- Dinámico -->
+      </ul>
+    </div>
+
+    <div class="sidebar-controls">
+      <button id="btn-sound" class="btn-secondary">RESONANCIA: ON</button>
+      <button id="btn-modo-sonido" class="btn-secondary">SONIDO: PC</button>
+      <button id="btn-clear" class="btn-secondary">LIMPIAR MICELIO</button>
+    </div>
+  </aside>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
